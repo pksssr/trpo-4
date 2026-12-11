@@ -9,4 +9,5 @@ if(count($employees)!==5)throw new RuntimeException('Ожидалось 5 сот
 if(count(filterEmployees($employees,'Разработка'))!==2)throw new RuntimeException('Фильтр работает неверно.');
 $attack=validateEmployeeInput(['name'=>'<script>alert(1)</script>','email'=>'bad','department'=>'X','experience'=>'-1']);
 if($attack['errors']===[])throw new RuntimeException('Негативный ввод принят.');
-echo "OK: {$passed} form_cases, CSV loading, GET filter and invalid input.\n";
+if(e('<script>')!=='&lt;script&gt;')throw new RuntimeException('HTML-экранирование работает неверно.');
+echo "OK: {$passed} form_cases, CSV loading, GET filter, invalid input and HTML escaping.\n";
